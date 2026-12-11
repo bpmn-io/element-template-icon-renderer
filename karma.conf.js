@@ -59,7 +59,7 @@ module.exports = function(karma) {
           },
           {
             test: /\.(bpmn|css)$/,
-            use: 'raw-loader'
+            type: 'asset/source'
           }
         ]
       },
