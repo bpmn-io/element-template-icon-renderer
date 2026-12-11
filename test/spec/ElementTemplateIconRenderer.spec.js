@@ -28,26 +28,31 @@ import {
 
 import diagramXML from '../fixtures/icons.bpmn';
 
+import diagramCSS from 'bpmn-js/dist/assets/diagram-js.css';
+import bpmnCSS from 'bpmn-js/dist/assets/bpmn-js.css';
+import bpmnFontCSS from 'bpmn-js/dist/assets/bpmn-font/css/bpmn-embedded.css';
+import testCSS from '../test.css';
+
 const singleStart = window.__env__ && window.__env__.SINGLE_START === 'renderer';
 
 insertCSS(
   'diagram.css',
-  require('bpmn-js/dist/assets/diagram-js.css').default
+  diagramCSS
 );
 
 insertCSS(
   'bpmn-js.css',
-  require('bpmn-js/dist/assets/bpmn-js.css').default
+  bpmnCSS
 );
 
 insertCSS(
   'bpmn-font.css',
-  require('bpmn-js/dist/assets/bpmn-font/css/bpmn-embedded.css').default
+  bpmnFontCSS
 );
 
 insertCSS(
   'test.css',
-  require('../test.css').default
+  testCSS
 );
 
 const TOP_LEFT_TOLLERANCE = 8;
