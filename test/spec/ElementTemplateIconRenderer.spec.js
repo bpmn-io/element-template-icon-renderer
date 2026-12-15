@@ -526,6 +526,7 @@ describe('elementTemplateIconRenderer', function() {
       // then
       expect(iconGfx).to.exist;
       expect(getHref(iconGfx)).to.eql(element.businessObject.get('zeebe:modelerTemplateIcon'));
+      expect(getHref(iconGfx)).not.to.eql(element.businessObject.processRef.get('zeebe:modelerTemplateIcon'));
     }));
 
 
