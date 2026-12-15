@@ -1,5 +1,6 @@
 import {
-  getBusinessObject
+  getBusinessObject,
+  is
 } from 'bpmn-js/lib/util/ModelUtil';
 
 /**
@@ -13,5 +14,9 @@ import {
 export function getModelerTemplateIcon(element, iconProperty) {
   iconProperty = iconProperty || 'zeebe:modelerTemplateIcon';
 
-  return getBusinessObject(element).get(iconProperty);
+  const businessObject = getBusinessObject(element);
+
+  return businessObject.get(iconProperty) || (
+    is(element, 'bpmn:Participant') && businessObject.get('processRef')?.get(iconProperty)
+  ) || undefined;
 }

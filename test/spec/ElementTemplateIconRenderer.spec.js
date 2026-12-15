@@ -29,6 +29,7 @@ import {
 } from '../../src/util';
 
 import diagramXML from '../fixtures/icons.bpmn';
+import participantsXML from '../fixtures/participants.bpmn';
 
 import diagramCSS from 'bpmn-js/dist/assets/diagram-js.css';
 import bpmnCSS from 'bpmn-js/dist/assets/bpmn-js.css';
@@ -479,6 +480,93 @@ describe('elementTemplateIconRenderer', function() {
 
       expect(visuals).to.exist;
       expect(svgAttr(domQuery('rect', visuals), 'stroke')).to.eql('fuchsia');
+    }));
+
+  });
+
+
+  describe('participant', function() {
+
+    beforeEach(function() {
+      const modelerContainer = document.createElement('div');
+      modelerContainer.classList.add('canvas');
+
+      TestContainer.get(this).appendChild(modelerContainer);
+    });
+
+    beforeEach(bootstrapViewer(participantsXML, {
+      additionalModules: [ RendererModule ],
+      moddleExtensions: { zeebe: zeebeModdleDescriptors }
+    }));
+
+
+    it('should render icon of referenced process', inject(function(elementRegistry) {
+
+      // given
+      const element = elementRegistry.get('ProcessIconParticipant');
+
+      // when
+      const iconGfx = getImage(elementRegistry.getGraphics(element));
+
+      // then
+      expect(iconGfx).to.exist;
+      expect(getHref(iconGfx)).to.eql(element.businessObject.processRef.get('zeebe:modelerTemplateIcon'));
+      expectTopLeftCorner(iconGfx);
+    }));
+
+
+    it('should render own icon', inject(function(elementRegistry) {
+
+      // given
+      const element = elementRegistry.get('OwnIconParticipant');
+
+      // when
+      const iconGfx = getImage(elementRegistry.getGraphics(element));
+
+      // then
+      expect(iconGfx).to.exist;
+      expect(getHref(iconGfx)).to.eql(element.businessObject.get('zeebe:modelerTemplateIcon'));
+      expect(getHref(iconGfx)).not.to.eql(element.businessObject.processRef.get('zeebe:modelerTemplateIcon'));
+    }));
+
+
+    it('should render icon - vertical participant', inject(function(elementRegistry) {
+
+      // given
+      const element = elementRegistry.get('VerticalParticipant');
+
+      // when
+      const iconGfx = getImage(elementRegistry.getGraphics(element));
+
+      // then
+      expect(iconGfx).to.exist;
+      expectTopLeftCorner(iconGfx);
+    }));
+
+
+    it('should NOT render - no icon', inject(function(elementRegistry) {
+
+      // given
+      const element = elementRegistry.get('NoIconParticipant');
+
+      // when
+      const iconGfx = getImage(elementRegistry.getGraphics(element));
+
+      // then
+      expect(iconGfx).not.to.exist;
+    }));
+
+
+    it('should NOT render - no process', inject(function(elementRegistry) {
+
+      // given
+      const element = elementRegistry.get('BlackBoxParticipant');
+
+      // when
+      const iconGfx = getImage(elementRegistry.getGraphics(element));
+
+      // then
+      expect(iconGfx).not.to.exist;
     }));
 
   });

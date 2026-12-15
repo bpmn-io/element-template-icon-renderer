@@ -47,7 +47,7 @@ ElementTemplateIconRenderer.prototype.canRender = function(element) {
   }
 
   return !!(
-    isAny(element, [ 'bpmn:Activity', 'bpmn:Event' ]) && this._getIcon(element)
+    isAny(element, [ 'bpmn:Activity', 'bpmn:Event', 'bpmn:Participant' ]) && this._getIcon(element)
   );
 };
 
@@ -64,6 +64,7 @@ ElementTemplateIconRenderer.prototype.drawShape = function(parentGfx, element, a
       'bpmn:EndEvent',
       'bpmn:IntermediateCatchEvent',
       'bpmn:IntermediateThrowEvent',
+      'bpmn:Participant',
       'bpmn:StartEvent',
       'bpmn:Task',
 
@@ -80,7 +81,7 @@ ElementTemplateIconRenderer.prototype.drawShape = function(parentGfx, element, a
 
   var size = 18;
 
-  var padding = is(element, 'bpmn:Activity') ? {
+  var padding = isAny(element, [ 'bpmn:Activity', 'bpmn:Participant' ]) ? {
     x: 5,
     y: 5
   } : {

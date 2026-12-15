@@ -6,6 +6,8 @@ All notable changes to [@bpmn-io/element-template-icon-renderer](https://github.
 
 ___Note:__ Yet to be released changes appear here._
 
+* `FEAT`: render template icon of the referenced process on participants
+
 ## 1.0.1
 
 * `DEPS`: update to `tiny-svg@4`
